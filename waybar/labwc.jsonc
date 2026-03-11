@@ -1,13 +1,13 @@
 {
     "layer": "top", // Waybar at top layer
     // "position": "bottom", // Waybar position (top|bottom|left|right)
-    "height": 30, // Waybar height (to be removed for auto height)
+    "height": 28, // Waybar height (to be removed for auto height)
     // "width": 1280, // Waybar width
-    "spacing": 8, // Gaps between modules (4px)
+    "spacing": 8, // Gaps between modules (px)
 
 
     "modules-left": [
-		"wlr/workspaces",
+		"ext/workspaces",
         "wlr/taskbar"
     ],
 
@@ -26,8 +26,7 @@
         "network",
         "group/light",
         // "backlight",
-        /* "power-profiles-daemon", */
-		"custom/power_options",
+		"custom/power-options",
         "battery"
     ],
 
@@ -39,7 +38,7 @@
         "on-click": "minimize-raise"
     },
 
-    "wlr/workspaces": {
+    "ext/workspaces": {
         "format": "{icon}",
         "format-icons": {
             // "urgent": "",
@@ -70,11 +69,11 @@
             "weeks-pos"    : "",
             "on-scroll"    : 1,
             "format": {
-                "months":     "<span color='#ffead3'><b>{}</b></span>",
-                "days":       "<span color='#99ffdd'><b>{}</b></span>",
-                "weekdays":   "<span color='#ffcc66'><b>{}</b></span>",
+                "months":     "<span color='#f75b65'><b>{}</b></span>",
+                "days":       "<span color='#f1ead7'><b>{}</b></span>",
+                "weekdays":   "<span color='#fcc771'><b>{}</b></span>",
 		"weeks": "{:%W}",
-                "today":      "<span color='#ff6699'><b><u>{}</u></b></span>"
+                "today":      "<span color='#f75b65'><b><u>{}</u></b></span>"
             }
         },
         "actions":  {
@@ -104,7 +103,8 @@
 	},
 
     "custom/handle-info": {
-        "format": "",
+        //"format": " 󱤎",
+		"format": "󰓅",
         "tooltip": false
         // "on-click": "foot -e htop"
     },
@@ -179,7 +179,7 @@
         "tooltip-format-enumerate-connected": "{device_alias} ({device_address})",
         // "tooltip-format-connected": "Alias: {controller_alias}\nAddress: {controller_address}\n{device_enumerate}",
         // "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
-        "on-click": "foot -e bluetuith"
+        "on-click": "foot -T popup -e bluetuith"
     },
 
 	"group/audio": {
@@ -217,7 +217,7 @@
         "ignored-sinks": ["Easy Effects Sink"],
         "tooltip-format": "•AUDIO\n{desc}\nOutput: {volume}%\nInput: {format_source}",
         // "on-click": "",
-        "on-click-right": "foot -e pulsemixer",
+        "on-click-right": "foot -T popup -e pulsemixer",
     },
 
     "pulseaudio/slider": {
@@ -249,7 +249,6 @@
 	},
 
     "backlight": {
-        //"format": "",
         "format": "{icon}",
         "format-icons": ["󰃞","󰃟", "󰃠"],
         "tooltip-format": "•BACKLIGHT\nBrightness: {percent}%"
@@ -258,18 +257,6 @@
     "backlight/slider": {
     	"min": 2,
     	"max": 100	
-    },
-
-    "power-profiles-daemon": {
-        "format": "{icon}",
-        "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
-        "tooltip": true,
-        "format-icons": {
-            "default": "",
-            "performance": "",
-            "balanced": "",
-            "power-saver": ""
-        }
     },
 
     "battery": {
@@ -283,13 +270,12 @@
         "format-plugged": "{icon}󱐌",
         "format-charging": "{icon}󱐌",
         "format-discharging-critical": "!{icon}",
-        //"format-icons": ["", "", "", "", ""],
         "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰂂", "󰁹"],
         "max-length": 25,
         "tooltip-format": "•BATTERY\nCapacity: {capacity}%\nPower draw: {power}W\n{timeTo}"
     },
 
-	"custom/power_options": {
+	"custom/power-options": {
 		"exec": "~/.config/waybar/power-options-wbscript.sh",
 		"format": "{icon}",
 		"format-icons": ["", "", ""],

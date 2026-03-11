@@ -1,0 +1,105 @@
+window#waybar {
+    font-family: "monospace";
+    font-size: 14px;
+    /* min-height: 35px; */
+    /* background: rgba(0,0,0, 0.8); */
+    background: rgba(200, 200, 200, 0.9);
+    color: black;
+}
+
+tooltip {
+    border-radius: 10px;
+    font-family: "monospace";
+    font-size: 13px;
+    background: rgba(0,0,0, 0.80);
+}
+
+#workspaces button {
+    padding: 0px;
+    margin: 0px;
+}
+
+#taskbar button {
+    padding: 1px 6px;
+}
+
+
+#clock, #battery, #backlight, #network, #pulseaudio, #privacy, #bluetooth, #idle_inhibitor, #hardware-info, #power-options, #tray {
+    border: 1px solid black;
+    padding: 0px 6px;
+    font-size: 13px;
+}
+
+/*#hardware-info {
+    padding: 0px 6px 0px 0px;
+    animation-timing-function: steps(12);
+}*/
+
+#cpu, #memory, #disk, #temperature {
+    /* border: 1px solid white; */
+    padding: 0px 5px;
+    margin: 0px 3px;
+    /* font-size: 11px; */
+}
+
+#hardware-items {
+    background: rgba(20, 20, 20, 1);
+}
+
+#clock {
+    font-weight: bold;
+}
+
+#idle_inhibitor.deactivated {
+    color: gray;
+}
+
+#bluetooth.off {
+    color: gray;
+}
+
+#pulseaudio.muted {
+    color: gray;
+}
+
+#pulseaudio.veryhigh {
+    color: orange
+}
+
+#network.disconnected {
+    color: gray;
+}
+
+
+
+#pulseaudio-slider slider, #backlight-slider slider {
+   /* min-width: 0px;
+    min-height: 0px;
+    opacity: 0;
+    background-image: none;
+    border: none;
+    box-shadow: none; */
+    background-color: white;
+}
+#pulseaudio-slider trough, #backlight-slider trough {
+    min-width: 55px;
+    min-height: 6px;
+    border-radius: 3px;
+    background-color: grey;
+}
+#pulseaudio-slider highlight, #backlight-slider highlight {
+    /*min-width: 0px;*/
+    border-radius: 6px;
+    background-color: #5293E1;
+}
+
+/* #battery.warning:not(.charging) {
+    color: white;
+    animation-name: blink;
+    animation-duration: 0.5s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+} */
+
+

@@ -18,7 +18,7 @@ swaybg --image /home/stefano/Pictures/wallpapers/wallpaper --mode fill >/dev/nul
 kanshi >/dev/null 2>&1 &
 
 # Launch a panel such as yambar or waybar.
-waybar --config $HOME/.config/waybar/labwc.jsonc --style $HOME/.config/waybar/labwc.css >/dev/null 2>&1 &
+waybar --config ~/.config/waybar/labwc2.jsonc --style ~/.config/waybar/labwc.css >/dev/null 2>&1 &
 
 # Enable notifications. Typically GNOME/KDE application notifications go
 # through the org.freedesktop.Notifications D-Bus API and require a client such
@@ -28,7 +28,7 @@ mako >/dev/null 2>&1 &
 # mkfifo /tmp/wobpipe >/dev/null 2>&1 &
 # tail -f /tmp/wobpipe | wob >/dev/null 2>&1 &
 
-# Lock screen after 5 minutes; turn off display after another 5 minutes.
+# Lock screen after X minutes; turn off display after another X minutes.
 #
 # Note that in the context of idle system power management, it is *NOT* a good
 # idea to turn off displays by 'disabling outputs' for example by
@@ -42,3 +42,8 @@ swayidle -w \
 	timeout 300 'systemctl suspend' \
 	before-sleep 'swaylock -f --image /home/stefano/Pictures/wallpapers/wallpaper' >/dev/null 2>&1 &
 
+#swayidle -w \
+#	timeout 200 'swaylock -f --image /home/stefano/Pictures/wallpapers/wallpaper' \
+#	timeout 210 'wlopm --off \*' \
+#	resume 'wlopm --on \*' \
+#	before-sleep 'swaylock -f --image /home/stefano/Pictures/wallpapers/wallpaper' >/dev/null 2>&1 &

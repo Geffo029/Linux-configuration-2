@@ -17,10 +17,11 @@
 		<name>Sas</name>
 		<!-- <name>GTK</name> -->
 		<cornerRadius>0</cornerRadius>
-		<font name="monospace" size="10"/>
+		<font>
+			<name>monospace</name>
+			<size>10</size>
+		</font>
 		<dropShadows>yes</dropShadows>
-		<!-- <font name="sans" size="13" /> -->
-		<keepBorder>yes</keepBorder>
 	</theme>
 
 	<!-- <desktops number="4" / -->
@@ -48,6 +49,9 @@
 			</delay>
 		</overlay>
 	</snapping>
+
+	<windowSwitcher show="yes" style="thumbnail" preview="yes" outlines="yes" allWorkspaces="no">
+	</windowSwitcher>
 
 	<keyboard>
 		<default/>
@@ -107,7 +111,7 @@
 		<keybind key="W-Down">
 			<action name="Iconify"/>
 		</keybind>
-		<keybind key="A-q">
+		<keybind key="W-q">
 			<action name="Close"/>
 		</keybind>
 		<keybind key="A-F4"/>
@@ -194,7 +198,7 @@
 		<device category="non-touch">
 			<naturalScroll>no</naturalScroll>
 			<leftHanded>no</leftHanded>
-			<pointerSpeed>0.65</pointerSpeed>
+			<pointerSpeed>0.75</pointerSpeed>
 			<accelProfile>flat</accelProfile>
 			<disableWhileTyping>no</disableWhileTyping>
 			<calibrationMatrix/>

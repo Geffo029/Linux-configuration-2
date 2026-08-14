@@ -4,6 +4,9 @@
 
 vim.pack.add({
 	{ src = "https://github.com/bluz71/vim-moonfly-colors", name = "moonfly" },
+	{ src = "https://github.com/folke/tokyonight.nvim" },
+	{ src = "https://github.com/junegunn/seoul256.vim" },
+	{ src = "https://github.com/yorik1984/newpaper.nvim" },
 	{ src = 'https://github.com/neovim/nvim-lspconfig' },
 })
 
@@ -39,20 +42,25 @@ vim.opt.pumheight = 10
 -- Style
 ---------------------------------------
 
---vim.cmd [[colorscheme sorbet]]
+if vim.o.background == "dark" then
+	vim.cmd [[colorscheme moonfly]]
+	vim.g.moonflyCursorColor = false
+elseif vim.o.background == "light" then
+	require("newpaper").setup({ style = "light" })
+	vim.cmd [[colorscheme newpaper]]
+end
 --vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
-vim.g.moonflyCursorColor = false
 
 ---------------------------------------
 -- LSP
 ---------------------------------------
 
-vim.lsp.enable({"clangd", "rust_analyzer", "lua_ls", "markdown_oxide", "typst_lsp"})
+vim.lsp.enable({"clangd", "rust_analyzer", "lua_ls", "markdown_oxide",  "ts_ls", "typst_lsp", "zls"})
 
 vim.api.nvim_create_autocmd('LspAttach', {
 	group = vim.api.nvim_create_augroup('UserLspConfig', {}),
 	callback = function(ev)
-		local opts = { buffer = ev.buf }
+			local opts = { buffer = ev.buf }
 		vim.keymap.set({'n', 'i'}, '<C-.>',     vim.diagnostic.open_float, opts)
 		vim.keymap.set({'n', 'i'}, '<C-Space>', vim.lsp.completion.get, opts)
 		vim.keymap.set({'n', 'i'}, '<C-k>',     vim.lsp.buf.hover, opts)

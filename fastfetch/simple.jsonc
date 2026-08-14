@@ -31,7 +31,7 @@
 		},
 		{	
 			"type": "packages",
-			"format": "{?pacman}{pacman} (pacman){?}{?3}[{3}]{?}{?dpkg}{dpkg} (dpkg){?44}, {44} (flatpak){?}{?16}, {16} (snap){?}"
+			"format": "{?pacman}{pacman} (pacman){?}{?appimage}, {appimage} (appimage){?}{?flatpak-all}, (flatpak){?}{?snap}, {snap} (snap){?}"
 		},
 		"break"
 	]

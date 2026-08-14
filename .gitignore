@@ -16,6 +16,7 @@
 !/micro
 /micro/buffers/
 /micro/backups/
+!/niri
 !/nvim
 !/picom
 !/rofi

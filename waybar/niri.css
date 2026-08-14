@@ -1,0 +1,45 @@
+* {
+    font-family: monospace, sans-serif;
+    font-size: 14px;
+    color: #eeeeee;
+}
+
+window#waybar {
+    background-color: rgba(10, 10, 10, 0.9);
+    /*border-bottom: 3px solid rgba(100, 114, 125, 0.5);*/
+    transition-property: background-color;
+    transition-duration: .5s;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+#workspaces button {
+    padding: 0 0px;
+    background-color: transparent;
+}
+
+
+#clock,
+#battery,
+#backlight,
+#bluetooth,
+#network,
+#pulseaudio,
+#wireplumber,
+#tray,
+#mode,
+#idle_inhibitor,
+#privacy,
+#hardware-info {
+    padding: 0px 10px;
+}
+
+#cpu,
+#memory,
+#disk,
+#temperature {
+    padding: 0px 8px;
+}
+
